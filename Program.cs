@@ -257,7 +257,19 @@ using (var scope = app.Services.CreateScope())
     var services = scope.ServiceProvider;
     var context = services.GetRequiredService<AppDbContext>();
     context.Database.Migrate();
+    
+    if (app.Configuration.GetValue<bool>("SeedData:Enabled"))
+    {
+        var hashingService = services.GetRequiredService<IHashingService>();
+
+        await DatabaseSeeder.SeedAsync(
+            context,
+            hashingService
+        );
+    }
 }
+
+
 
 // Configure the HTTP request pipeline.
 app.UseExceptionHandler();

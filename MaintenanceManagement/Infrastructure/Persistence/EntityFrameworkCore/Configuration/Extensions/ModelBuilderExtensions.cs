@@ -41,7 +41,17 @@ public static class ModelBuilderExtensions
         builder.Entity<MaintenanceRecord>().Property(x => x.MaintenancePlanId);
         builder.Entity<MaintenanceRecord>().Property(x => x.VehicleId).IsRequired();
         builder.Entity<MaintenanceRecord>().Property(x => x.MaintenanceType).IsRequired().HasMaxLength(100);
-        builder.Entity<MaintenanceRecord>().Property(x => x.PerformedDate).IsRequired();
+        
+        //builder.Entity<MaintenanceRecord>().Property(x => x.PerformedDate).IsRequired();
+        builder.Entity<MaintenanceRecord>()
+            .Property(x => x.PerformedDate)
+            .HasConversion(
+                date => date.ToDateTime(TimeOnly.MinValue),
+                date => DateOnly.FromDateTime(date)
+            )
+            .HasColumnType("date")
+            .IsRequired();
+        
         builder.Entity<MaintenanceRecord>().Property(x => x.Mileage).IsRequired().HasPrecision(12, 2);
         builder.Entity<MaintenanceRecord>().Property(x => x.WorkDescription).IsRequired().HasMaxLength(2000);
         builder.Entity<MaintenanceRecord>().Property(x => x.TotalCost).IsRequired().HasPrecision(12, 2);
