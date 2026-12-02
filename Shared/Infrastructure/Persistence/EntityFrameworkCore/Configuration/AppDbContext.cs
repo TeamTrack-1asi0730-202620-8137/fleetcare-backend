@@ -1,5 +1,6 @@
 using Fleet.Care.Platform.Administration.Infrastructure.Persistence.EntityFrameworkCore.Configuration.Extensions;
 using Fleet.Care.Platform.FleetManagement.Infrastructure.Persistence.EntityFrameworkCore.Configuration.Extensions;
+using Fleet.Care.Platform.Iam.Infrastructure.Persistence.EntityFrameworkCore.Configuration.Extensions;
 using Fleet.Care.Platform.IncidentManagement.Infrastructure.Persistence.EntityFrameworkCore.Configuration.Extensions;
 using Fleet.Care.Platform.InspectionManagement.Infrastructure.Persistence.EntityFrameworkCore.Configuration.Extensions;
 using Fleet.Care.Platform.MaintenanceManagement.Infrastructure.Persistence.EntityFrameworkCore.Configuration.Extensions;
@@ -49,8 +50,8 @@ public class AppDbContext(DbContextOptions options) : DbContext(options)
             builder.ApplyMaintenanceManagementConfiguration();
             builder.ApplyVehicleOperationsConfiguration();
 
-        // IAM Context
-        //    builder.ApplyIamConfiguration();
+            // IAM Context
+            builder.ApplyIamConfiguration();
 
         // General Naming Convention for the database objects
         builder.UseSnakeCaseNamingConvention();

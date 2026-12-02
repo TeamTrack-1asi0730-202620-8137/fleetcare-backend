@@ -1,3 +1,4 @@
+using System.Text;
 using Cortex.Mediator.Commands;
 using Cortex.Mediator.DependencyInjection;
 using Fleet.Care.Platform.Administration.Application.CommandServices;
@@ -12,6 +13,16 @@ using Fleet.Care.Platform.FleetManagement.Application.Internal.QueryServices;
 using Fleet.Care.Platform.FleetManagement.Application.QueryServices;
 using Fleet.Care.Platform.FleetManagement.Domain.Repositories;
 using Fleet.Care.Platform.FleetManagement.Infrastructure.Persistence.EntityFrameworkCore.Repositories;
+using Fleet.Care.Platform.Iam.Application.CommandServices;
+using Fleet.Care.Platform.Iam.Application.Internal.CommandServices;
+using Fleet.Care.Platform.Iam.Application.Internal.OutboundServices;
+using Fleet.Care.Platform.Iam.Application.Internal.QueryServices;
+using Fleet.Care.Platform.Iam.Application.QueryServices;
+using Fleet.Care.Platform.Iam.Domain.Repositories;
+using Fleet.Care.Platform.Iam.Infrastructure.Hashing.BCrypt.Service;
+using Fleet.Care.Platform.Iam.Infrastructure.Persistence.EntityFrameworkCore.Repositories;
+using Fleet.Care.Platform.Iam.Infrastructure.Tokens.Jwt.Configuration;
+using Fleet.Care.Platform.Iam.Infrastructure.Tokens.Jwt.Services;
 using Fleet.Care.Platform.IncidentManagement.Application.CommandServices;
 using Fleet.Care.Platform.IncidentManagement.Application.Internal.CommandServices;
 using Fleet.Care.Platform.IncidentManagement.Application.Internal.QueryServices;
@@ -47,8 +58,10 @@ using Fleet.Care.Platform.VehicleOperations.Application.Internal.QueryServices;
 using Fleet.Care.Platform.VehicleOperations.Application.QueryServices;
 using Fleet.Care.Platform.VehicleOperations.Domain.Repositories;
 using Fleet.Care.Platform.VehicleOperations.Infrastructure.Persistence.EntityFrameworkCore.Repositories;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Localization;
+using Microsoft.IdentityModel.Tokens;
 using Scalar.AspNetCore;
 // Added for ProblemDetailsFactory
 // Added for base ProblemDetailsFactory
@@ -197,8 +210,31 @@ builder.Services.AddScoped<IFuelRecordCommandService, FuelRecordCommandService>(
 
 
 // IAM Bounded Context Injection Configuration
+builder.Services.AddScoped<IUserRepository, UserRepository>();
+builder.Services.AddScoped<IPasswordResetTokenRepository, PasswordResetTokenRepository>();
+builder.Services.AddScoped<IUserQueryService, UserQueryService>();
+builder.Services.AddScoped<IAuthenticationService, AuthenticationService>();
+builder.Services.AddSingleton<IHashingService, HashingService>();
+builder.Services.AddSingleton<ITokenService, TokenService>();
+
 
 // TokenSettings Configuration
+builder.Services.Configure<TokenSettings>(builder.Configuration.GetSection("TokenSettings"));
+var tokenSecret = builder.Configuration["TokenSettings:Secret"] ?? throw new InvalidOperationException("TokenSettings:Secret is required.");
+if (tokenSecret.Length < 32) throw new InvalidOperationException("TokenSettings:Secret must contain at least 32 characters.");
+builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+    .AddJwtBearer(options =>
+    {
+        options.TokenValidationParameters = new TokenValidationParameters
+        {
+            ValidateIssuerSigningKey = true,
+            IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(tokenSecret)),
+            ValidateIssuer = false,
+            ValidateAudience = false,
+            ClockSkew = TimeSpan.Zero
+        };
+    });
+
 
 
 // Mediator Configuration
@@ -246,9 +282,10 @@ app.UseCors("AllowAllPolicy");
 // Add Authorization Middleware to Pipeline
 
 
-app.UseHttpsRedirection();
-
+app.UseAuthentication();
 app.UseAuthorization();
+
+app.UseHttpsRedirection();
 
 app.MapControllers();
 

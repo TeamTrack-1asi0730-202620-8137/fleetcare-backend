@@ -69,6 +69,28 @@ namespace Fleet.Care.Platform.Migrations
                 .Annotation("MySQL:Charset", "utf8mb4");
 
             migrationBuilder.CreateTable(
+                name: "iam_users",
+                columns: table => new
+                {
+                    id = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("MySQL:ValueGenerationStrategy", MySQLValueGenerationStrategy.IdentityColumn),
+                    username = table.Column<string>(type: "varchar(200)", maxLength: 200, nullable: false),
+                    password_hash = table.Column<string>(type: "varchar(200)", maxLength: 200, nullable: false),
+                    first_name = table.Column<string>(type: "varchar(100)", maxLength: 100, nullable: false),
+                    last_name = table.Column<string>(type: "varchar(100)", maxLength: 100, nullable: false),
+                    fleet_id = table.Column<int>(type: "int", nullable: true),
+                    role = table.Column<string>(type: "varchar(50)", maxLength: 50, nullable: false),
+                    is_active = table.Column<bool>(type: "tinyint(1)", nullable: false),
+                    created_at = table.Column<DateTime>(type: "datetime(6)", nullable: false),
+                    updated_at = table.Column<DateTime>(type: "datetime(6)", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("p_k_iam_users", x => x.id);
+                })
+                .Annotation("MySQL:Charset", "utf8mb4");
+
+            migrationBuilder.CreateTable(
                 name: "incident_types",
                 columns: table => new
                 {
@@ -167,6 +189,30 @@ namespace Fleet.Care.Platform.Migrations
                         principalTable: "fleets",
                         principalColumn: "id",
                         onDelete: ReferentialAction.Restrict);
+                })
+                .Annotation("MySQL:Charset", "utf8mb4");
+
+            migrationBuilder.CreateTable(
+                name: "iam_password_reset_tokens",
+                columns: table => new
+                {
+                    id = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("MySQL:ValueGenerationStrategy", MySQLValueGenerationStrategy.IdentityColumn),
+                    user_id = table.Column<int>(type: "int", nullable: false),
+                    token_hash = table.Column<string>(type: "varchar(64)", maxLength: 64, nullable: false),
+                    expires_at = table.Column<DateTime>(type: "datetime(6)", nullable: false),
+                    used_at = table.Column<DateTime>(type: "datetime(6)", nullable: true),
+                    created_at = table.Column<DateTime>(type: "datetime(6)", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("p_k_iam_password_reset_tokens", x => x.id);
+                    table.ForeignKey(
+                        name: "f_k_iam_password_reset_tokens_iam_users_user_id",
+                        column: x => x.user_id,
+                        principalTable: "iam_users",
+                        principalColumn: "id",
+                        onDelete: ReferentialAction.Cascade);
                 })
                 .Annotation("MySQL:Charset", "utf8mb4");
 
@@ -376,7 +422,7 @@ namespace Fleet.Care.Platform.Migrations
                     vehicle_id = table.Column<int>(type: "int", nullable: false),
                     related_incident_id = table.Column<int>(type: "int", nullable: true),
                     maintenance_type = table.Column<string>(type: "varchar(100)", maxLength: 100, nullable: false),
-                    scheduled_date = table.Column<DateOnly>(type: "date", nullable: true),
+                    scheduled_date = table.Column<DateTime>(type: "date", nullable: true),
                     target_mileage = table.Column<decimal>(type: "decimal(12,2)", precision: 12, scale: 2, nullable: true),
                     status = table.Column<string>(type: "varchar(30)", maxLength: 30, nullable: false),
                     notes = table.Column<string>(type: "varchar(1000)", maxLength: 1000, nullable: true),
@@ -469,6 +515,23 @@ namespace Fleet.Care.Platform.Migrations
                 column: "vehicle_id");
 
             migrationBuilder.CreateIndex(
+                name: "i_x_iam_password_reset_tokens_token_hash",
+                table: "iam_password_reset_tokens",
+                column: "token_hash",
+                unique: true);
+
+            migrationBuilder.CreateIndex(
+                name: "i_x_iam_password_reset_tokens_user_id",
+                table: "iam_password_reset_tokens",
+                column: "user_id");
+
+            migrationBuilder.CreateIndex(
+                name: "i_x_iam_users_username",
+                table: "iam_users",
+                column: "username",
+                unique: true);
+
+            migrationBuilder.CreateIndex(
                 name: "i_x_incident_evidences_incident_id",
                 table: "incident_evidences",
                 column: "incident_id");
@@ -554,6 +617,9 @@ namespace Fleet.Care.Platform.Migrations
                 name: "fuel_records");
 
             migrationBuilder.DropTable(
+                name: "iam_password_reset_tokens");
+
+            migrationBuilder.DropTable(
                 name: "incident_evidences");
 
             migrationBuilder.DropTable(
@@ -576,6 +642,9 @@ namespace Fleet.Care.Platform.Migrations
 
             migrationBuilder.DropTable(
                 name: "workshops");
+
+            migrationBuilder.DropTable(
+                name: "iam_users");
 
             migrationBuilder.DropTable(
                 name: "checklist_items");
