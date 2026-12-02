@@ -33,6 +33,26 @@ namespace Fleet.Care.Platform.Migrations
                 .Annotation("MySQL:Charset", "utf8mb4");
 
             migrationBuilder.CreateTable(
+                name: "drivers",
+                columns: table => new
+                {
+                    id = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("MySQL:ValueGenerationStrategy", MySQLValueGenerationStrategy.IdentityColumn),
+                    fleet_id = table.Column<int>(type: "int", nullable: false),
+                    first_name = table.Column<string>(type: "varchar(100)", maxLength: 100, nullable: false),
+                    last_name = table.Column<string>(type: "varchar(100)", maxLength: 100, nullable: false),
+                    email = table.Column<string>(type: "varchar(255)", maxLength: 255, nullable: false),
+                    active = table.Column<bool>(type: "tinyint(1)", nullable: false),
+                    created_at = table.Column<DateTimeOffset>(type: "datetime", nullable: false),
+                    updated_at = table.Column<DateTimeOffset>(type: "datetime", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("p_k_drivers", x => x.id);
+                })
+                .Annotation("MySQL:Charset", "utf8mb4");
+
+            migrationBuilder.CreateTable(
                 name: "fleets",
                 columns: table => new
                 {
@@ -45,6 +65,57 @@ namespace Fleet.Care.Platform.Migrations
                 constraints: table =>
                 {
                     table.PrimaryKey("p_k_fleets", x => x.id);
+                })
+                .Annotation("MySQL:Charset", "utf8mb4");
+
+            migrationBuilder.CreateTable(
+                name: "incident_types",
+                columns: table => new
+                {
+                    id = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("MySQL:ValueGenerationStrategy", MySQLValueGenerationStrategy.IdentityColumn),
+                    name = table.Column<string>(type: "varchar(100)", maxLength: 100, nullable: false),
+                    detail = table.Column<string>(type: "varchar(500)", maxLength: 500, nullable: true),
+                    created_at = table.Column<DateTimeOffset>(type: "datetime", nullable: false),
+                    updated_at = table.Column<DateTimeOffset>(type: "datetime", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("p_k_incident_types", x => x.id);
+                })
+                .Annotation("MySQL:Charset", "utf8mb4");
+
+            migrationBuilder.CreateTable(
+                name: "vehicle_types",
+                columns: table => new
+                {
+                    id = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("MySQL:ValueGenerationStrategy", MySQLValueGenerationStrategy.IdentityColumn),
+                    name = table.Column<string>(type: "varchar(100)", maxLength: 100, nullable: false),
+                    detail = table.Column<string>(type: "varchar(500)", maxLength: 500, nullable: true),
+                    created_at = table.Column<DateTimeOffset>(type: "datetime", nullable: false),
+                    updated_at = table.Column<DateTimeOffset>(type: "datetime", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("p_k_vehicle_types", x => x.id);
+                })
+                .Annotation("MySQL:Charset", "utf8mb4");
+
+            migrationBuilder.CreateTable(
+                name: "workshops",
+                columns: table => new
+                {
+                    id = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("MySQL:ValueGenerationStrategy", MySQLValueGenerationStrategy.IdentityColumn),
+                    name = table.Column<string>(type: "varchar(150)", maxLength: 150, nullable: false),
+                    detail = table.Column<string>(type: "varchar(500)", maxLength: 500, nullable: true),
+                    created_at = table.Column<DateTimeOffset>(type: "datetime", nullable: false),
+                    updated_at = table.Column<DateTimeOffset>(type: "datetime", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("p_k_workshops", x => x.id);
                 })
                 .Annotation("MySQL:Charset", "utf8mb4");
 
@@ -477,10 +548,16 @@ namespace Fleet.Care.Platform.Migrations
         protected override void Down(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.DropTable(
+                name: "drivers");
+
+            migrationBuilder.DropTable(
                 name: "fuel_records");
 
             migrationBuilder.DropTable(
                 name: "incident_evidences");
+
+            migrationBuilder.DropTable(
+                name: "incident_types");
 
             migrationBuilder.DropTable(
                 name: "inspection_evidences");
@@ -493,6 +570,12 @@ namespace Fleet.Care.Platform.Migrations
 
             migrationBuilder.DropTable(
                 name: "mileage_records");
+
+            migrationBuilder.DropTable(
+                name: "vehicle_types");
+
+            migrationBuilder.DropTable(
+                name: "workshops");
 
             migrationBuilder.DropTable(
                 name: "checklist_items");

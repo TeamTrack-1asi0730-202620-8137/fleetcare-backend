@@ -1,5 +1,11 @@
 using Cortex.Mediator.Commands;
 using Cortex.Mediator.DependencyInjection;
+using Fleet.Care.Platform.Administration.Application.CommandServices;
+using Fleet.Care.Platform.Administration.Application.Internal.CommandServices;
+using Fleet.Care.Platform.Administration.Application.Internal.QueryServices;
+using Fleet.Care.Platform.Administration.Application.QueryServices;
+using Fleet.Care.Platform.Administration.Domain.Repositories;
+using Fleet.Care.Platform.Administration.Infrastructure.Persistence.EntityFrameworkCore.Repositories;
 using Fleet.Care.Platform.FleetManagement.Application.CommandServices;
 using Fleet.Care.Platform.FleetManagement.Application.Internal.CommandServices;
 using Fleet.Care.Platform.FleetManagement.Application.Internal.QueryServices;
@@ -121,6 +127,22 @@ builder.Services.AddScoped<DispatchDomainEventsInterceptor>();
 
 
 // FleetCare Business Bounded Contexts Dependency Injection Configuration
+
+// Administration Bounded Context
+builder.Services.AddScoped<IDriverRepository, DriverRepository>();
+builder.Services.AddScoped<IDriverQueryService, DriverQueryService>();
+builder.Services.AddScoped<IDriverCommandService, DriverCommandService>();
+builder.Services.AddScoped<IWorkshopRepository, WorkshopRepository>();
+builder.Services.AddScoped<IWorkshopQueryService, WorkshopQueryService>();
+builder.Services.AddScoped<IWorkshopCommandService, WorkshopCommandService>();
+builder.Services.AddScoped<IVehicleTypeRepository, VehicleTypeRepository>();
+builder.Services.AddScoped<IVehicleTypeQueryService, VehicleTypeQueryService>();
+builder.Services.AddScoped<IVehicleTypeCommandService, VehicleTypeCommandService>();
+builder.Services.AddScoped<IIncidentTypeRepository, IncidentTypeRepository>();
+builder.Services.AddScoped<IIncidentTypeQueryService, IncidentTypeQueryService>();
+builder.Services.AddScoped<IIncidentTypeCommandService, IncidentTypeCommandService>();
+
+
 // FleetManagement Bounded Context
 builder.Services.AddScoped<IFleetRepository, FleetRepository>();
 builder.Services.AddScoped<IFleetQueryService, FleetQueryService>();
