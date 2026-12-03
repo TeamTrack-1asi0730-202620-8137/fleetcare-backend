@@ -6,33 +6,36 @@ namespace Fleet.Care.Platform.MaintenanceManagement.Interfaces.Rest.Transform;
 
 public static class MaintenancePartAssemblers
 {
-    public static CreateMaintenancePartCommand ToCommand(CreateMaintenancePartResource resource)
+    public static CreateMaintenancePartCommand ToCommand(CreateMaintenancePartResource resource, int? fleetId = null)
     {
         return new CreateMaintenancePartCommand(
             resource.MaintenanceRecordId,
             resource.Name,
             resource.Quantity,
-            resource.UnitCost);
+            resource.UnitCost,
+            fleetId);
     }
 
-    public static UpdateMaintenancePartCommand ToCommand(int id, UpdateMaintenancePartResource resource)
+    public static UpdateMaintenancePartCommand ToCommand(int id, UpdateMaintenancePartResource resource, int? fleetId = null)
     {
         return new UpdateMaintenancePartCommand(
             id,
             resource.MaintenanceRecordId,
             resource.Name,
             resource.Quantity,
-            resource.UnitCost);
+            resource.UnitCost,
+            fleetId);
     }
 
-    public static PatchMaintenancePartCommand ToCommand(int id, PatchMaintenancePartResource resource)
+    public static PatchMaintenancePartCommand ToCommand(int id, PatchMaintenancePartResource resource, int? fleetId = null)
     {
         return new PatchMaintenancePartCommand(
             id,
             resource.MaintenanceRecordId,
             resource.Name,
             resource.Quantity,
-            resource.UnitCost);
+            resource.UnitCost,
+            fleetId);
     }
 
     public static MaintenancePartResource ToResource(MaintenancePart entity)
@@ -42,6 +45,7 @@ public static class MaintenancePartAssemblers
             entity.MaintenanceRecordId,
             entity.Name,
             entity.Quantity,
-            entity.UnitCost);
+            entity.UnitCost,
+            entity.Subtotal);
     }
 }
