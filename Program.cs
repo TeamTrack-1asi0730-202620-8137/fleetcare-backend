@@ -37,6 +37,8 @@ using Fleet.Care.Platform.InspectionManagement.Domain.Repositories;
 using Fleet.Care.Platform.InspectionManagement.Infrastructure.Persistence.EntityFrameworkCore.Repositories;
 using Fleet.Care.Platform.MaintenanceManagement.Application.CommandServices;
 using Fleet.Care.Platform.MaintenanceManagement.Application.Internal.CommandServices;
+using Fleet.Care.Platform.MaintenanceManagement.Application.Internal.OutboundServices;
+using Fleet.Care.Platform.MaintenanceManagement.Infrastructure.Acl;
 using Fleet.Care.Platform.MaintenanceManagement.Application.Internal.QueryServices;
 using Fleet.Care.Platform.MaintenanceManagement.Application.QueryServices;
 using Fleet.Care.Platform.MaintenanceManagement.Domain.Repositories;
@@ -199,6 +201,8 @@ builder.Services.AddScoped<IMaintenanceRecordCommandService, MaintenanceRecordCo
 builder.Services.AddScoped<IMaintenancePartRepository, MaintenancePartRepository>();
 builder.Services.AddScoped<IMaintenancePartQueryService, MaintenancePartQueryService>();
 builder.Services.AddScoped<IMaintenancePartCommandService, MaintenancePartCommandService>();
+builder.Services.AddScoped<IExternalVehicleService, ExternalVehicleService>();
+builder.Services.AddScoped<MaintenanceFleetScope>();
 
 // VehicleOperations Bounded Context
 builder.Services.AddScoped<IMileageRecordRepository, MileageRecordRepository>();
