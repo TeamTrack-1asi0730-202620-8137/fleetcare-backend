@@ -4,5 +4,6 @@ public record CreateMaintenancePartCommand(
     int MaintenanceRecordId,
     string Name,
     int Quantity,
-    decimal UnitCost
+    decimal UnitCost,
+    int? RequesterFleetId = null
 );

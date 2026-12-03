@@ -10,5 +10,6 @@ public record UpdateMaintenanceRecordCommand(
     string WorkDescription,
     decimal TotalCost,
     string? Notes,
-    DateTimeOffset CreatedAt
+    DateTimeOffset CreatedAt,
+    int? RequesterFleetId = null
 );
