@@ -90,6 +90,7 @@ public class Incident : AggregateRoot
         if (status == IncidentStatus.Resolved)
         {
             var solution = string.IsNullOrWhiteSpace(resolution) ? Resolution : resolution.Trim();
+            if (string.IsNullOrWhiteSpace(solution)) return IncidentErrors.ResolutionRequired;
             if (solution?.Length > TextMaxLength) return IncidentErrors.TextTooLong;
             Resolution = solution;
             ResolvedAt ??= changedAt;
