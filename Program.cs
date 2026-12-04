@@ -54,6 +54,7 @@ using Fleet.Care.Platform.Shared.Infrastructure.Persistence.EntityFrameworkCore.
 using Fleet.Care.Platform.Shared.Infrastructure.Pipeline.Middleware.Components;
 using Fleet.Care.Platform.VehicleOperations.Application.CommandServices;
 using Fleet.Care.Platform.VehicleOperations.Application.Internal.CommandServices;
+using Fleet.Care.Platform.VehicleOperations.Application.Internal.OutboundServices.ACL;
 using Fleet.Care.Platform.VehicleOperations.Application.Internal.QueryServices;
 using Fleet.Care.Platform.VehicleOperations.Application.QueryServices;
 using Fleet.Care.Platform.VehicleOperations.Domain.Repositories;
@@ -207,6 +208,8 @@ builder.Services.AddScoped<IMileageRecordCommandService, MileageRecordCommandSer
 builder.Services.AddScoped<IFuelRecordRepository, FuelRecordRepository>();
 builder.Services.AddScoped<IFuelRecordQueryService, FuelRecordQueryService>();
 builder.Services.AddScoped<IFuelRecordCommandService, FuelRecordCommandService>();
+builder.Services.AddScoped<IVehicleOperationsAnalyticsQueryService, VehicleOperationsAnalyticsQueryService>();
+builder.Services.AddScoped<IExternalFleetService, ExternalFleetService>();
 
 
 // IAM Bounded Context Injection Configuration

@@ -6,14 +6,14 @@ namespace Fleet.Care.Platform.VehicleOperations.Interfaces.Rest.Transform;
 
 public static class MileageRecordAssemblers
 {
-    public static CreateMileageRecordCommand ToCommand(CreateMileageRecordResource resource)
+    public static CreateMileageRecordCommand ToCommand(CreateMileageRecordResource resource, int fallbackUserId)
     {
         return new CreateMileageRecordCommand(
-            resource.VehicleId,
-            resource.RegisteredByUserId,
-            resource.Mileage,
-            resource.RecordedAt,
-            resource.CreatedAt);
+            resource.VehicleId!.Value,
+            resource.RegisteredByUserId ?? fallbackUserId,
+            resource.Mileage!.Value,
+            resource.RecordedAt!.Value,
+            resource.CreatedAt ?? DateTimeOffset.UtcNow);
     }
 
     public static UpdateMileageRecordCommand ToCommand(int id, UpdateMileageRecordResource resource)
