@@ -8,4 +8,5 @@ public interface IIncidentCommandService
 {
     Task<Result<Incident>> Handle(CreateIncidentCommand command, CancellationToken cancellationToken);
     Task<Result<Incident>> Handle(UpdateIncidentCommand command, CancellationToken cancellationToken);
+    Task<Result<Incident>> Handle(ChangeIncidentStatusCommand command, CancellationToken cancellationToken);
 }

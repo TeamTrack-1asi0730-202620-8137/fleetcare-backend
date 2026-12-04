@@ -54,4 +54,18 @@ public class IncidentCommandService(IIncidentRepository repository,
         return Result<Incident>.Success(entity);
     }
     
+    public async Task<Result<Incident>> Handle(ChangeIncidentStatusCommand command,
+        CancellationToken cancellationToken)
+    {
+        var entity = await repository.FindByIdAsync(command.Id, cancellationToken);
+        if (entity is null) return Result<Incident>.Failure(IncidentErrors.IncidentNotFound);
+
+        var error = await fleetScope.EnsureVehicleAccessAsync(entity.VehicleId, command.FleetId, cancellationToken)
+                    ?? entity.ChangeStatus(command.Status, command.Resolution, DateTimeOffset.UtcNow);
+        if (error is not null) return Result<Incident>.Failure(error);
+
+        repository.Update(entity);
+        await unitOfWork.CompleteAsync(cancellationToken);
+        return Result<Incident>.Success(entity);
+    }
 }
