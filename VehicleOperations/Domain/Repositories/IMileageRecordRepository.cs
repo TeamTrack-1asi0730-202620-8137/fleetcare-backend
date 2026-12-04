@@ -5,6 +5,12 @@ namespace Fleet.Care.Platform.VehicleOperations.Domain.Repositories;
 
 public interface IMileageRecordRepository : IBaseRepository<MileageRecord>
 {
-    Task<IEnumerable<MileageRecord>> ListFilteredAsNoTrackingAsync(int? VehicleId, int? RegisteredByUserId,
+    Task<MileageRecord?> FindLatestByVehicleIdAsync(int vehicleId, CancellationToken cancellationToken = default);
+
+    Task<IEnumerable<MileageRecord>> ListFilteredByFleetVehiclesAsync(
+        IEnumerable<int> allowedVehicleIds,
+        int? registeredByUserId = null,
+        DateTimeOffset? from = null,
+        DateTimeOffset? to = null,
         CancellationToken cancellationToken = default);
 }
