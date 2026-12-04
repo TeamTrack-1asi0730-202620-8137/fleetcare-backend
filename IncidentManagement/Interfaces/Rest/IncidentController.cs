@@ -27,15 +27,34 @@ public class IncidentController(IIncidentCommandService commandService, IInciden
         CancellationToken cancellationToken = default)
     {
         var entities = await queryService.Handle(
-            new GetAllIncidentsQuery(VehicleId, ReportedByUserId, Status, SourceInspectionId), cancellationToken);
+            new GetAllIncidentsQuery(VehicleId, ReportedByUserId, Status, SourceInspectionId, FleetId), cancellationToken);
         return Ok(entities.Select(IncidentAssemblers.ToResource));
     }
 
+    [HttpGet("active")]
+    public async Task<IActionResult> GetActive(CancellationToken cancellationToken)
+    {
+        var entities = await queryService.Handle(new GetActiveIncidentsQuery(FleetId), cancellationToken);
+        return Ok(entities.Select(IncidentAssemblers.ToResource));
+    }
+    
+    [HttpGet("history")]
+    public async Task<IActionResult> GetHistory([FromQuery] int vehicleId, CancellationToken cancellationToken)
+    {
+        var result = await queryService.Handle(new GetIncidentHistoryByVehicleQuery(vehicleId, FleetId),
+            cancellationToken);
+        return result.IsFailure
+            ? this.ToIncidentError(result.DomainError)
+            : Ok(result.Value!.Select(IncidentAssemblers.ToResource));
+    }
+    
     [HttpGet("{id:int}")]
     public async Task<IActionResult> GetById(int id, CancellationToken cancellationToken)
     {
-        var entity = await queryService.Handle(new GetIncidentByIdQuery(id), cancellationToken);
-        return entity is null ? NotFound() : Ok(IncidentAssemblers.ToResource(entity));
+        var result = await queryService.Handle(new GetIncidentByIdQuery(id, FleetId), cancellationToken);
+        return result.IsFailure
+            ? this.ToIncidentError(result.DomainError)
+            : Ok(IncidentAssemblers.ToResource(result.Value!));
     }
 
     /// <summary>Reports an incident of a vehicle (US16, US18).</summary>
