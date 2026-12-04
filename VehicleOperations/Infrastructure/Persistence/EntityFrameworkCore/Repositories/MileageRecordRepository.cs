@@ -9,12 +9,42 @@ namespace Fleet.Care.Platform.VehicleOperations.Infrastructure.Persistence.Entit
 public class MileageRecordRepository(AppDbContext context)
     : BaseRepository<MileageRecord>(context), IMileageRecordRepository
 {
-    public async Task<IEnumerable<MileageRecord>> ListFilteredAsNoTrackingAsync(int? VehicleId, int? RegisteredByUserId,
+    public async Task<MileageRecord?> FindLatestByVehicleIdAsync(int vehicleId, CancellationToken cancellationToken = default)
+    {
+        return await Context.Set<MileageRecord>()
+            .AsNoTracking()
+            .Where(x => x.VehicleId == vehicleId)
+            .OrderByDescending(x => x.RecordedAt)
+            .ThenByDescending(x => x.Mileage)
+            .FirstOrDefaultAsync(cancellationToken);
+    }
+
+    public async Task<IEnumerable<MileageRecord>> ListFilteredByFleetVehiclesAsync(
+        IEnumerable<int> allowedVehicleIds,
+        int? registeredByUserId = null,
+        DateTimeOffset? from = null,
+        DateTimeOffset? to = null,
         CancellationToken cancellationToken = default)
     {
-        var query = Context.Set<MileageRecord>().AsNoTracking().AsQueryable();
-        if (VehicleId.HasValue) query = query.Where(x => x.VehicleId == VehicleId.Value);
-        if (RegisteredByUserId.HasValue) query = query.Where(x => x.RegisteredByUserId == RegisteredByUserId.Value);
-        return await query.ToListAsync(cancellationToken);
+        var ids = allowedVehicleIds.ToList();
+        if (ids.Count == 0) return [];
+
+        var query = Context.Set<MileageRecord>()
+            .AsNoTracking()
+            .Where(x => ids.Contains(x.VehicleId));
+
+        if (registeredByUserId.HasValue)
+            query = query.Where(x => x.RegisteredByUserId == registeredByUserId.Value);
+
+        if (from.HasValue)
+            query = query.Where(x => x.RecordedAt >= from.Value);
+
+        if (to.HasValue)
+            query = query.Where(x => x.RecordedAt <= to.Value);
+
+        return await query
+            .OrderByDescending(x => x.RecordedAt)
+            .ThenByDescending(x => x.Id)
+            .ToListAsync(cancellationToken);
     }
 }
