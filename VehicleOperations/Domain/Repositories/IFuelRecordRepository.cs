@@ -5,6 +5,12 @@ namespace Fleet.Care.Platform.VehicleOperations.Domain.Repositories;
 
 public interface IFuelRecordRepository : IBaseRepository<FuelRecord>
 {
-    Task<IEnumerable<FuelRecord>> ListFilteredAsNoTrackingAsync(int? VehicleId, int? RegisteredByUserId,
+    Task<FuelRecord?> FindLatestByVehicleIdAsync(int vehicleId, CancellationToken cancellationToken = default);
+
+    Task<IEnumerable<FuelRecord>> ListFilteredByFleetVehiclesAsync(
+        IEnumerable<int> allowedVehicleIds,
+        int? registeredByUserId = null,
+        DateTimeOffset? from = null,
+        DateTimeOffset? to = null,
         CancellationToken cancellationToken = default);
 }

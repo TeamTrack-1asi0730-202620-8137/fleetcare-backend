@@ -6,7 +6,7 @@ namespace Fleet.Care.Platform.VehicleOperations.Application.CommandServices;
 
 public interface IMileageRecordCommandService
 {
-    Task<Result<MileageRecord>> Handle(CreateMileageRecordCommand command, CancellationToken cancellationToken);
+    Task<Result<MileageRecord>> Handle(CreateMileageRecordCommand command, int currentFleetId, CancellationToken cancellationToken);
     Task<MileageRecord?> Handle(UpdateMileageRecordCommand command, CancellationToken cancellationToken);
     Task<MileageRecord?> Handle(PatchMileageRecordCommand command, CancellationToken cancellationToken);
 }
