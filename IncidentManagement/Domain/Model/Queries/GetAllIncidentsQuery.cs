@@ -4,4 +4,5 @@ public record GetAllIncidentsQuery(
     int? VehicleId = null,
     int? ReportedByUserId = null,
     string? Status = null,
-    int? SourceInspectionId = null);
+    int? SourceInspectionId = null,
+    int? FleetId = null);
