@@ -7,6 +7,4 @@ namespace Fleet.Care.Platform.IncidentManagement.Application.CommandServices;
 public interface IIncidentEvidenceCommandService
 {
     Task<Result<IncidentEvidence>> Handle(CreateIncidentEvidenceCommand command, CancellationToken cancellationToken);
-    Task<IncidentEvidence?> Handle(UpdateIncidentEvidenceCommand command, CancellationToken cancellationToken);
-    Task<IncidentEvidence?> Handle(PatchIncidentEvidenceCommand command, CancellationToken cancellationToken);
 }

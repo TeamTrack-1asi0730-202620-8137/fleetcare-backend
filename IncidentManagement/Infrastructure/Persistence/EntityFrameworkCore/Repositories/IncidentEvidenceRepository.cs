@@ -9,11 +9,12 @@ namespace Fleet.Care.Platform.IncidentManagement.Infrastructure.Persistence.Enti
 public class IncidentEvidenceRepository(AppDbContext context)
     : BaseRepository<IncidentEvidence>(context), IIncidentEvidenceRepository
 {
-    public async Task<IEnumerable<IncidentEvidence>> ListFilteredAsNoTrackingAsync(int? IncidentId,
+    public async Task<IEnumerable<IncidentEvidence>> ListByIncidentIdAsNoTrackingAsync(int incidentId,
         CancellationToken cancellationToken = default)
     {
-        var query = Context.Set<IncidentEvidence>().AsNoTracking().AsQueryable();
-        if (IncidentId.HasValue) query = query.Where(x => x.IncidentId == IncidentId.Value);
-        return await query.ToListAsync(cancellationToken);
+        return await Context.Set<IncidentEvidence>().AsNoTracking()
+            .Where(x => x.IncidentId == incidentId)
+            .OrderBy(x => x.Id)
+            .ToListAsync(cancellationToken);
     }
 }
