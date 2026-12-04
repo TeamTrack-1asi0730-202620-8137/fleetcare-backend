@@ -25,9 +25,11 @@ using Fleet.Care.Platform.Iam.Infrastructure.Tokens.Jwt.Configuration;
 using Fleet.Care.Platform.Iam.Infrastructure.Tokens.Jwt.Services;
 using Fleet.Care.Platform.IncidentManagement.Application.CommandServices;
 using Fleet.Care.Platform.IncidentManagement.Application.Internal.CommandServices;
+using Fleet.Care.Platform.IncidentManagement.Application.Internal.OutboundServices;
 using Fleet.Care.Platform.IncidentManagement.Application.Internal.QueryServices;
 using Fleet.Care.Platform.IncidentManagement.Application.QueryServices;
 using Fleet.Care.Platform.IncidentManagement.Domain.Repositories;
+using Fleet.Care.Platform.IncidentManagement.Infrastructure.Acl;
 using Fleet.Care.Platform.IncidentManagement.Infrastructure.Persistence.EntityFrameworkCore.Repositories;
 using Fleet.Care.Platform.InspectionManagement.Application.CommandServices;
 using Fleet.Care.Platform.InspectionManagement.Application.Internal.CommandServices;
@@ -204,6 +206,9 @@ builder.Services.AddScoped<IMaintenancePartQueryService, MaintenancePartQuerySer
 builder.Services.AddScoped<IMaintenancePartCommandService, MaintenancePartCommandService>();
 builder.Services.AddScoped<IExternalVehicleService, ExternalVehicleService>();
 builder.Services.AddScoped<MaintenanceFleetScope>();
+
+builder.Services.AddScoped<IExternalIncidentDataService, ExternalIncidentDataService>();
+builder.Services.AddScoped<IncidentFleetScope>();
 
 // VehicleOperations Bounded Context
 builder.Services.AddScoped<IMileageRecordRepository, MileageRecordRepository>();
