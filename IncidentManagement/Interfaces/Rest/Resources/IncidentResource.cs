@@ -5,6 +5,8 @@ public record IncidentResource(
     int VehicleId,
     int ReportedByUserId,
     int? SourceInspectionId,
+    int? IncidentTypeId,
+    string Severity,
     string Title,
     string Description,
     string Status,

@@ -376,6 +376,10 @@ namespace Fleet.Care.Platform.Migrations
                         .HasMaxLength(2000)
                         .HasColumnType("varchar(2000)")
                         .HasColumnName("description");
+                    
+                    b.Property<int?>("IncidentTypeId")
+                        .HasColumnType("int")
+                        .HasColumnName("incident_type_id");
 
                     b.Property<decimal?>("Latitude")
                         .HasPrecision(9, 6)
@@ -403,6 +407,14 @@ namespace Fleet.Care.Platform.Migrations
                     b.Property<DateTimeOffset?>("ResolvedAt")
                         .HasColumnType("datetime")
                         .HasColumnName("resolved_at");
+                    
+                    b.Property<string>("Severity")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasMaxLength(20)
+                        .HasColumnType("varchar(20)")
+                        .HasDefaultValue("medium")
+                        .HasColumnName("severity");
 
                     b.Property<int?>("SourceInspectionId")
                         .HasColumnType("int")
@@ -430,6 +442,9 @@ namespace Fleet.Care.Platform.Migrations
 
                     b.HasKey("Id")
                         .HasName("p_k_incidents");
+                    
+                    b.HasIndex("IncidentTypeId")
+                        .HasDatabaseName("i_x_incidents_incident_type_id");
 
                     b.HasIndex("SourceInspectionId")
                         .HasDatabaseName("i_x_incidents_source_inspection_id");
@@ -932,6 +947,12 @@ namespace Fleet.Care.Platform.Migrations
 
             modelBuilder.Entity("Fleet.Care.Platform.IncidentManagement.Domain.Model.Aggregates.Incident", b =>
                 {
+                    b.HasOne("Fleet.Care.Platform.Administration.Domain.Model.Aggregates.IncidentType", null)
+                        .WithMany()
+                        .HasForeignKey("IncidentTypeId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .HasConstraintName("f_k_incidents_incident_types_incident_type_id");
+                    
                     b.HasOne("Fleet.Care.Platform.InspectionManagement.Domain.Model.Aggregates.Inspection", null)
                         .WithMany()
                         .HasForeignKey("SourceInspectionId")

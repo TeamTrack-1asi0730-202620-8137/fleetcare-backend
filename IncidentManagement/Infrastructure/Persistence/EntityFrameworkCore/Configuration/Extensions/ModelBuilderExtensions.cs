@@ -1,6 +1,7 @@
 using Fleet.Care.Platform.FleetManagement.Domain.Model.Aggregates;
 using Fleet.Care.Platform.IncidentManagement.Domain.Model.Aggregates;
 using Fleet.Care.Platform.InspectionManagement.Domain.Model.Aggregates;
+using Fleet.Care.Platform.Administration.Domain.Model.Aggregates;
 using Microsoft.EntityFrameworkCore;
 
 namespace Fleet.Care.Platform.IncidentManagement.Infrastructure.Persistence.EntityFrameworkCore.Configuration.
@@ -16,6 +17,8 @@ public static class ModelBuilderExtensions
         builder.Entity<Incident>().Property(x => x.VehicleId).IsRequired();
         builder.Entity<Incident>().Property(x => x.ReportedByUserId).IsRequired();
         builder.Entity<Incident>().Property(x => x.SourceInspectionId);
+        builder.Entity<Incident>().Property(x => x.IncidentTypeId);
+        builder.Entity<Incident>().Property(x => x.Severity).IsRequired().HasMaxLength(20).HasDefaultValue("medium");
         builder.Entity<Incident>().Property(x => x.Title).IsRequired().HasMaxLength(200);
         builder.Entity<Incident>().Property(x => x.Description).IsRequired().HasMaxLength(2000);
         builder.Entity<Incident>().Property(x => x.Status).IsRequired().HasMaxLength(30);
@@ -43,5 +46,7 @@ public static class ModelBuilderExtensions
             .OnDelete(DeleteBehavior.Restrict);
         builder.Entity<Incident>().HasOne<Inspection>().WithMany().HasForeignKey(x => x.SourceInspectionId)
             .OnDelete(DeleteBehavior.SetNull);
+        builder.Entity<Incident>().HasOne<IncidentType>().WithMany().HasForeignKey(x => x.IncidentTypeId)
+            .OnDelete(DeleteBehavior.Restrict);
     }
 }

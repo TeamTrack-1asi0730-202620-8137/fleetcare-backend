@@ -114,8 +114,10 @@ public static class DatabaseSeeder
         context.Set<Workshop>().Add(new Workshop(new CreateWorkshopCommand(@"Servicio Norte", @"Referencia del prototipo", masterNow, masterNow)));
         context.Set<VehicleType>().Add(new VehicleType(new CreateVehicleTypeCommand(@"Carga ligera", @"Referencia del prototipo", masterNow, masterNow)));
         context.Set<VehicleType>().Add(new VehicleType(new CreateVehicleTypeCommand(@"Van", @"Referencia del prototipo", masterNow, masterNow)));
-        context.Set<IncidentType>().Add(new IncidentType(new CreateIncidentTypeCommand(@"Falla mecánica", @"Referencia del prototipo", masterNow, masterNow)));
-        context.Set<IncidentType>().Add(new IncidentType(new CreateIncidentTypeCommand(@"Neumáticos", @"Referencia del prototipo", masterNow, masterNow)));
+        var mechanicalType = new IncidentType(new CreateIncidentTypeCommand(@"Falla mecánica", @"Referencia del prototipo", masterNow, masterNow));
+        context.Set<IncidentType>().Add(mechanicalType);
+        var tireType = new IncidentType(new CreateIncidentTypeCommand(@"Neumáticos", @"Referencia del prototipo", masterNow, masterNow));
+        context.Set<IncidentType>().Add(tireType);
         await context.SaveChangesAsync();
 
         var vehicleMap = new Dictionary<int, Vehicle>();
@@ -395,33 +397,31 @@ public static class DatabaseSeeder
         // Incident Management
         var incidentMap = new Dictionary<int, Incident>();
         var incident1 = new Incident(new CreateIncidentCommand(
-            vehicleMap[2].Id, userMap[3].Id, inspectionMap[2].Id, @"Vibración al frenar", @"Se percibe vibración en el pedal y volante durante el frenado.",
-            @"reported", -12.0875m, -77.0461m, @"Av. Javier Prado, San Isidro, Lima", D(@"2026-10-08T08:15:00-05:00"),
-            null, null, D(@"2026-10-08T08:15:00-05:00"), D(@"2026-10-08T08:15:00-05:00")));
+            vehicleMap[2].Id, userMap[3].Id, inspectionMap[2].Id, mechanicalType.Id, @"high", @"Vibración al frenar",
+            @"Se percibe vibración en el pedal y volante durante el frenado.", -12.0875m, -77.0461m, @"Av. Javier Prado, San Isidro, Lima"), D(@"2026-10-08T08:15:00-05:00"));
         context.Set<Incident>().Add(incident1);
         incidentMap[1] = incident1;
         var incident2 = new Incident(new CreateIncidentCommand(
-            vehicleMap[4].Id, userMap[2].Id, inspectionMap[4].Id, @"Fuga de refrigerante", @"Se detectó fuga de refrigerante durante inspección previa.",
-            @"under_review", -12.0464m, -77.0428m, @"Cercado de Lima, Lima", D(@"2026-10-07T07:10:00-05:00"),
-            null, null, D(@"2026-10-07T07:10:00-05:00"), D(@"2026-10-07T07:10:00-05:00")));
+            vehicleMap[4].Id, userMap[2].Id, inspectionMap[4].Id, mechanicalType.Id, @"high", @"Fuga de refrigerante",
+            @"Se detectó fuga de refrigerante durante inspección previa.", -12.0464m, -77.0428m, @"Cercado de Lima, Lima"), D(@"2026-10-07T07:10:00-05:00"));
+        incident2.ChangeStatus(@"under_review", null, D(@"2026-10-07T07:10:00-05:00"));
         context.Set<Incident>().Add(incident2);
         incidentMap[2] = incident2;
         var incident3 = new Incident(new CreateIncidentCommand(
-            vehicleMap[6].Id, userMap[4].Id, inspectionMap[6].Id, @"Desgaste de neumático", @"Desgaste irregular en neumático delantero izquierdo.",
-            @"reported", -12.1111m, -77.0316m, @"Miraflores, Lima", D(@"2026-10-07T08:05:00-05:00"),
-            null, null, D(@"2026-10-07T08:05:00-05:00"), D(@"2026-10-07T08:05:00-05:00")));
+            vehicleMap[6].Id, userMap[4].Id, inspectionMap[6].Id, tireType.Id, @"medium", @"Desgaste de neumático",
+            @"Desgaste irregular en neumático delantero izquierdo.", -12.1111m, -77.0316m, @"Miraflores, Lima"), D(@"2026-10-07T08:05:00-05:00"));
         context.Set<Incident>().Add(incident3);
         incidentMap[3] = incident3;
         var incident4 = new Incident(new CreateIncidentCommand(
-            vehicleMap[9].Id, userMap[3].Id, inspectionMap[8].Id, @"Falla de luz posterior", @"Luz posterior derecha no enciende.",
-            @"resolved", -12.0631m, -77.0365m, @"Jesús María, Lima", D(@"2026-10-06T07:25:00-05:00"),
-            D(@"2026-10-06T15:30:00-05:00"), @"Se reemplazó foco posterior y se verificó el circuito.", D(@"2026-10-06T07:25:00-05:00"), D(@"2026-10-06T15:30:00-05:00")));
+            vehicleMap[9].Id, userMap[3].Id, inspectionMap[8].Id, mechanicalType.Id, @"low", @"Falla de luz posterior",
+            @"Luz posterior derecha no enciende.", -12.0631m, -77.0365m, @"Jesús María, Lima"), D(@"2026-10-06T07:25:00-05:00"));
+        incident4.ChangeStatus(@"resolved", @"Se reemplazó foco posterior y se verificó el circuito.", D(@"2026-10-06T15:30:00-05:00"));
         context.Set<Incident>().Add(incident4);
         incidentMap[4] = incident4;
         var incident5 = new Incident(new CreateIncidentCommand(
-            vehicleMap[12].Id, userMap[2].Id, inspectionMap[10].Id, @"Ruido anormal de motor", @"Ruido metálico intermitente al ralentí.",
-            @"under_review", -12.081m, -77.082m, @"Magdalena del Mar, Lima", D(@"2026-10-05T07:00:00-05:00"),
-            null, null, D(@"2026-10-05T07:00:00-05:00"), D(@"2026-10-05T07:00:00-05:00")));
+            vehicleMap[12].Id, userMap[2].Id, inspectionMap[10].Id, mechanicalType.Id, @"medium", @"Ruido anormal de motor",
+            @"Ruido metálico intermitente al ralentí.", -12.081m, -77.082m, @"Magdalena del Mar, Lima"), D(@"2026-10-05T07:00:00-05:00"));
+        incident5.ChangeStatus(@"under_review", null, D(@"2026-10-05T07:00:00-05:00"));
         context.Set<Incident>().Add(incident5);
         incidentMap[5] = incident5;
         await context.SaveChangesAsync();
