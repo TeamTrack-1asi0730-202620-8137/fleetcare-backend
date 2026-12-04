@@ -66,6 +66,8 @@ public class Incident : AggregateRoot
         if (title.Trim().Length > TitleMaxLength || description.Trim().Length > TextMaxLength ||
             address?.Trim().Length > AddressMaxLength)
             return IncidentErrors.TextTooLong;
+        if (latitude.HasValue != longitude.HasValue || latitude is < -90 or > 90 || longitude is < -180 or > 180)
+            return IncidentErrors.InvalidLocation;
         return null;
     }
 
