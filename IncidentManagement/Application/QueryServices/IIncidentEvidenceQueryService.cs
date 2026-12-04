@@ -6,6 +6,7 @@ namespace Fleet.Care.Platform.IncidentManagement.Application.QueryServices;
 
 public interface IIncidentEvidenceQueryService
 {
-    Task<Result<IEnumerable<IncidentEvidence>>> Handle(GetAllIncidentEvidencesQuery query, CancellationToken cancellationToken);
-    Task<IncidentEvidence?> Handle(GetIncidentEvidenceByIdQuery query, CancellationToken cancellationToken);
+    Task<Result<IEnumerable<IncidentEvidence>>> Handle(GetAllIncidentEvidencesQuery query,
+        CancellationToken cancellationToken);
+    Task<Result<IncidentEvidence>> Handle(GetIncidentEvidenceByIdQuery query, CancellationToken cancellationToken);
 }

@@ -426,16 +426,15 @@ public static class DatabaseSeeder
         incidentMap[5] = incident5;
         await context.SaveChangesAsync();
         context.Set<IncidentEvidence>().Add(new IncidentEvidence(new CreateIncidentEvidenceCommand(
-            incidentMap[1].Id, @"evidence/incident-1.jpg", @"Foto del sistema de frenos", D(@"2026-10-08T10:00:00-05:00"))));
+            incidentMap[1].Id, @"evidence/incident-1.jpg", @"Foto del sistema de frenos"), D(@"2026-10-08T10:00:00-05:00")));
         context.Set<IncidentEvidence>().Add(new IncidentEvidence(new CreateIncidentEvidenceCommand(
-            incidentMap[2].Id, @"evidence/incident-2.jpg", @"Fuga observada bajo el vehículo", D(@"2026-10-08T10:00:00-05:00"))));
+            incidentMap[2].Id, @"evidence/incident-2.jpg", @"Fuga observada bajo el vehículo"), D(@"2026-10-08T10:00:00-05:00")));
         context.Set<IncidentEvidence>().Add(new IncidentEvidence(new CreateIncidentEvidenceCommand(
-            incidentMap[3].Id, @"evidence/incident-3.jpg", @"Desgaste del neumático", D(@"2026-10-08T10:00:00-05:00"))));
+            incidentMap[3].Id, @"evidence/incident-3.jpg", @"Desgaste del neumático"), D(@"2026-10-08T10:00:00-05:00")));
         context.Set<IncidentEvidence>().Add(new IncidentEvidence(new CreateIncidentEvidenceCommand(
-            incidentMap[4].Id, @"evidence/incident-4.jpg", @"Luz posterior", D(@"2026-10-08T10:00:00-05:00"))));
+            incidentMap[4].Id, @"evidence/incident-4.jpg", @"Luz posterior"), D(@"2026-10-08T10:00:00-05:00")));
         context.Set<IncidentEvidence>().Add(new IncidentEvidence(new CreateIncidentEvidenceCommand(
-            incidentMap[5].Id, @"evidence/incident-5.jpg", @"Compartimiento del motor", D(@"2026-10-08T10:00:00-05:00"))));
-        await context.SaveChangesAsync();
+            incidentMap[5].Id, @"evidence/incident-5.jpg", @"Compartimiento del motor"), D(@"2026-10-08T10:00:00-05:00")));
 
         // Maintenance Management
         var planMap = new Dictionary<int, MaintenancePlan>();
