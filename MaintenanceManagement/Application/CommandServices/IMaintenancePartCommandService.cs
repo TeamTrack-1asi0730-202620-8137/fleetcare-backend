@@ -7,6 +7,7 @@ namespace Fleet.Care.Platform.MaintenanceManagement.Application.CommandServices;
 public interface IMaintenancePartCommandService
 {
     Task<Result<MaintenancePart>> Handle(CreateMaintenancePartCommand command, CancellationToken cancellationToken);
-    Task<MaintenancePart?> Handle(UpdateMaintenancePartCommand command, CancellationToken cancellationToken);
-    Task<MaintenancePart?> Handle(PatchMaintenancePartCommand command, CancellationToken cancellationToken);
+    Task<Result<MaintenancePart>> Handle(UpdateMaintenancePartCommand command, CancellationToken cancellationToken);
+    Task<Result<MaintenancePart>> Handle(PatchMaintenancePartCommand command, CancellationToken cancellationToken);
+    Task<Result<MaintenancePart>> Handle(DeleteMaintenancePartCommand command, CancellationToken cancellationToken);
 }

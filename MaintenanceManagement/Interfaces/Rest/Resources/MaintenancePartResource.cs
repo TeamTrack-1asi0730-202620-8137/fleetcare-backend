@@ -5,5 +5,6 @@ public record MaintenancePartResource(
     int MaintenanceRecordId,
     string Name,
     int Quantity,
-    decimal UnitCost
+    decimal UnitCost,
+    decimal Subtotal
 );

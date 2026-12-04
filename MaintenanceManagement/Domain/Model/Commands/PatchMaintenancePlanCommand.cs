@@ -10,5 +10,6 @@ public record PatchMaintenancePlanCommand(
     string? Status,
     string? Notes,
     DateTimeOffset? CreatedAt,
-    DateTimeOffset? UpdatedAt
+    DateTimeOffset? UpdatedAt,
+    int? RequesterFleetId = null
 );
