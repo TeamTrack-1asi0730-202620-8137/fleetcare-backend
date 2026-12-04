@@ -1,0 +1,107 @@
+@baseUrl = http://localhost:5000/api/v1
+@token = PEGA_AQUI_TU_JWT
+@vehicleId = 1
+@otherFleetVehicleId = 99
+@fleetId = 1
+@userId = 1
+
+### 0. Login para obtener el token JWT
+POST {{baseUrl}}/authentication/sign-in
+Content-Type: application/json
+
+{
+  "username": "manager@fleetcare.com",
+  "password": "TuPassword123!"
+}
+
+### 1. (US34) Debe fallar con 400 si el kilometraje es 0
+POST {{baseUrl}}/mileageRecords
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "vehicleId": {{vehicleId}},
+  "registeredByUserId": {{userId}},
+  "mileage": 0,
+  "recordedAt": "2026-12-01T08:00:00Z"
+}
+
+### 2. (US34) Registro inicial válido -> 201 Created
+POST {{baseUrl}}/mileageRecords
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "vehicleId": {{vehicleId}},
+  "registeredByUserId": {{userId}},
+  "mileage": 10000,
+  "recordedAt": "2026-12-01T08:00:00Z"
+}
+
+### 3. (US34) Regresión de kilometraje (9950 < 10000) -> 400 Bad Request
+POST {{baseUrl}}/mileageRecords
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "vehicleId": {{vehicleId}},
+  "registeredByUserId": {{userId}},
+  "mileage": 9950,
+  "recordedAt": "2026-12-02T08:00:00Z"
+}
+
+### 4. (US34) Segundo registro válido (+350 km) -> 201 Created
+POST {{baseUrl}}/mileageRecords
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "vehicleId": {{vehicleId}},
+  "registeredByUserId": {{userId}},
+  "mileage": 10350,
+  "recordedAt": "2026-12-03T18:00:00Z"
+}
+
+### 5. (US37) Primer abastecimiento (línea base) -> 201 Created
+POST {{baseUrl}}/fuelRecords
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "vehicleId": {{vehicleId}},
+  "registeredByUserId": {{userId}},
+  "mileage": 10000,
+  "liters": 40,
+  "totalCost": 180.00,
+  "fueledAt": "2026-12-01T08:30:00Z"
+}
+
+### 6. (US37) Segundo abastecimiento (consumo real del tramo) -> 201 Created
+POST {{baseUrl}}/fuelRecords
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "vehicleId": {{vehicleId}},
+  "registeredByUserId": {{userId}},
+  "mileage": 10350,
+  "liters": 35,
+  "totalCost": 157.50,
+  "fueledAt": "2026-12-03T17:30:00Z"
+}
+
+### 7. (US35 y US38) Historial de kilometraje filtrado por fecha -> 200 OK
+GET {{baseUrl}}/mileageRecords?vehicleId={{vehicleId}}&from=2026-12-01T00:00:00Z&to=2026-12-04T23:59:59Z
+Authorization: Bearer {{token}}
+
+### 8. (US36, US39, US40, US41, US43) Resumen operativo completo -> 200 OK
+GET {{baseUrl}}/vehicles/{{vehicleId}}/operations/summary?from=2026-12-01T00:00:00Z&to=2026-12-04T23:59:59Z
+Authorization: Bearer {{token}}
+
+### 9. (US42) Comparación de rendimiento de toda la flota -> 200 OK
+GET {{baseUrl}}/fleets/{{fleetId}}/fuel-efficiency/comparison?from=2026-12-01T00:00:00Z&to=2026-12-04T23:59:59Z
+Authorization: Bearer {{token}}
+
+### 10. (Seguridad) Acceso a vehículo de otra flota -> 403 Forbidden
+GET {{baseUrl}}/vehicles/{{otherFleetVehicleId}}/operations/summary
+Authorization: Bearer {{token}}
