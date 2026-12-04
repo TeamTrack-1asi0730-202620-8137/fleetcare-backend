@@ -38,6 +38,11 @@ public static class IncidentAssemblers
             fleetId);
     }
 
+    public static ChangeIncidentStatusCommand ToCommand(int id, ChangeIncidentStatusResource resource, int? fleetId)
+    {
+        return new ChangeIncidentStatusCommand(id, resource.Status, resource.Resolution, fleetId);
+    }
+
     public static IncidentResource ToResource(Incident entity)
     {
         return new IncidentResource(

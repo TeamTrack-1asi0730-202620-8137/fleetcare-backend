@@ -59,4 +59,17 @@ public class IncidentController(IIncidentCommandService commandService, IInciden
             ? this.ToIncidentError(result.DomainError)
             : Ok(IncidentAssemblers.ToResource(result.Value!));
     }
+    
+    /// <summary>Changes the status (US21) and records the applied solution when resolving (US22).</summary>
+    [HttpPatch("{id:int}/status")]
+    [Authorize(Roles = "fleet_manager,admin")]
+    public async Task<IActionResult> ChangeStatus(int id, ChangeIncidentStatusResource resource,
+        CancellationToken cancellationToken)
+    {
+        var result = await commandService.Handle(IncidentAssemblers.ToCommand(id, resource, FleetId),
+            cancellationToken);
+        return result.IsFailure
+            ? this.ToIncidentError(result.DomainError)
+            : Ok(IncidentAssemblers.ToResource(result.Value!));
+    }
 }
