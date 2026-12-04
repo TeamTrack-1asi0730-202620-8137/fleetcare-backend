@@ -6,63 +6,36 @@ namespace Fleet.Care.Platform.IncidentManagement.Interfaces.Rest.Transform;
 
 public static class IncidentAssemblers
 {
-    public static CreateIncidentCommand ToCommand(CreateIncidentResource resource)
+    public static CreateIncidentCommand ToCommand(CreateIncidentResource resource, int reportedByUserId,
+        int? fleetId)
     {
         return new CreateIncidentCommand(
             resource.VehicleId,
-            resource.ReportedByUserId,
+            reportedByUserId,
             resource.SourceInspectionId,
+            resource.IncidentTypeId,
+            resource.Severity,
             resource.Title,
             resource.Description,
-            resource.Status,
             resource.Latitude,
             resource.Longitude,
             resource.Address,
-            resource.ReportedAt,
-            resource.ResolvedAt,
-            resource.Resolution,
-            resource.CreatedAt,
-            resource.UpdatedAt);
+            fleetId);
     }
 
-    public static UpdateIncidentCommand ToCommand(int id, UpdateIncidentResource resource)
+    public static UpdateIncidentCommand ToCommand(int id, UpdateIncidentResource resource, int? fleetId)
     {
         return new UpdateIncidentCommand(
             id,
             resource.VehicleId,
-            resource.ReportedByUserId,
-            resource.SourceInspectionId,
+            resource.IncidentTypeId,
+            resource.Severity,
             resource.Title,
             resource.Description,
-            resource.Status,
             resource.Latitude,
             resource.Longitude,
             resource.Address,
-            resource.ReportedAt,
-            resource.ResolvedAt,
-            resource.Resolution,
-            resource.CreatedAt,
-            resource.UpdatedAt);
-    }
-
-    public static PatchIncidentCommand ToCommand(int id, PatchIncidentResource resource)
-    {
-        return new PatchIncidentCommand(
-            id,
-            resource.VehicleId,
-            resource.ReportedByUserId,
-            resource.SourceInspectionId,
-            resource.Title,
-            resource.Description,
-            resource.Status,
-            resource.Latitude,
-            resource.Longitude,
-            resource.Address,
-            resource.ReportedAt,
-            resource.ResolvedAt,
-            resource.Resolution,
-            resource.CreatedAt,
-            resource.UpdatedAt);
+            fleetId);
     }
 
     public static IncidentResource ToResource(Incident entity)
@@ -72,6 +45,8 @@ public static class IncidentAssemblers
             entity.VehicleId,
             entity.ReportedByUserId,
             entity.SourceInspectionId,
+            entity.IncidentTypeId,
+            entity.Severity,
             entity.Title,
             entity.Description,
             entity.Status,
