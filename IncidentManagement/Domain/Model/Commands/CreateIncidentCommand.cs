@@ -4,15 +4,12 @@ public record CreateIncidentCommand(
     int VehicleId,
     int ReportedByUserId,
     int? SourceInspectionId,
-    string Title,
-    string Description,
-    string Status,
+    int IncidentTypeId,
+    string? Severity,
+    string? Title,
+    string? Description,
     decimal? Latitude,
     decimal? Longitude,
     string? Address,
-    DateTimeOffset ReportedAt,
-    DateTimeOffset? ResolvedAt,
-    string? Resolution,
-    DateTimeOffset CreatedAt,
-    DateTimeOffset UpdatedAt
+    int? FleetId = null
 );
