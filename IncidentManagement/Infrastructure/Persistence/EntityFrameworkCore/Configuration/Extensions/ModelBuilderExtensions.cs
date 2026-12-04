@@ -34,7 +34,7 @@ public static class ModelBuilderExtensions
         builder.Entity<IncidentEvidence>().HasKey(x => x.Id);
         builder.Entity<IncidentEvidence>().Property(x => x.Id).ValueGeneratedOnAdd();
         builder.Entity<IncidentEvidence>().Property(x => x.IncidentId).IsRequired();
-        builder.Entity<IncidentEvidence>().Property(x => x.FileUrl).IsRequired().HasMaxLength(1000);
+        builder.Entity<IncidentEvidence>().Property(x => x.FileUrl).IsRequired().HasColumnType("mediumtext");
         builder.Entity<IncidentEvidence>().Property(x => x.Description).HasMaxLength(500);
         builder.Entity<IncidentEvidence>().Property(x => x.CreatedAt).IsRequired();
 

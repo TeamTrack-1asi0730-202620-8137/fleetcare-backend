@@ -4,5 +4,5 @@ public record CreateIncidentEvidenceCommand(
     int IncidentId,
     string FileUrl,
     string? Description,
-    DateTimeOffset CreatedAt
+    int? FleetId = null
 );
