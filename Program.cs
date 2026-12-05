@@ -153,7 +153,7 @@ builder.Services.AddOpenApi(options =>
             return Task.CompletedTask;
         });
     }
-});w
+});
 
 // Dependency Injection
 
@@ -349,7 +349,11 @@ app.UseCors("AllowAllPolicy");
 app.UseAuthentication();
 app.UseAuthorization();
 
-app.UseHttpsRedirection();
+//app.UseHttpsRedirection();
+if (string.IsNullOrWhiteSpace(renderUrl))
+{
+    app.UseHttpsRedirection();
+}
 
 app.MapControllers();
 
