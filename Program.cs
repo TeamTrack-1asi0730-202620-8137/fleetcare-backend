@@ -68,6 +68,13 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Localization;
 using Microsoft.IdentityModel.Tokens;
 using Scalar.AspNetCore;
+
+
+using Fleet.Care.Platform.Iam.Domain.Services;
+using Fleet.Care.Platform.Iam.Infrastructure.External.MailerSend;
+using Microsoft.Extensions.Options;
+
+
 // Added for ProblemDetailsFactory
 // Added for base ProblemDetailsFactory
 // Added for IamMessages
@@ -260,6 +267,25 @@ builder.Services.AddScoped(typeof(ICommandPipelineBehavior<>), typeof(Transactio
 builder.Services.AddCortexMediator(
     [typeof(Program)]);
 
+// Mail settings
+builder.Services.Configure<MailerSendSettings>(
+    builder.Configuration.GetSection("MailerSend"));
+
+builder.Services.AddHttpClient<IEmailService, MailerSendEmailService>(
+    (serviceProvider, client) =>
+    {
+        var settings = serviceProvider
+            .GetRequiredService<IOptions<MailerSendSettings>>()
+            .Value;
+
+        if (string.IsNullOrWhiteSpace(settings.BaseUrl))
+            throw new InvalidOperationException(
+                "MailerSend:BaseUrl is required.");
+
+        client.BaseAddress = new Uri(settings.BaseUrl);
+    });
+
+
 
 var app = builder.Build();
 
@@ -304,7 +330,6 @@ if (app.Environment.IsDevelopment())
 app.UseCors("AllowAllPolicy");
 
 // Add Authorization Middleware to Pipeline
-
 
 app.UseAuthentication();
 app.UseAuthorization();

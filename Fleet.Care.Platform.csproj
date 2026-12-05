@@ -49,7 +49,6 @@
 
     <ItemGroup>
         <Folder Include="Iam\Application\"/>
-        <Folder Include="Iam\Infrastructure\"/>
         <Folder Include="Iam\Interfaces\"/>
         <Folder Include="Iam\Resources\"/>
     </ItemGroup>
