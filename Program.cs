@@ -355,6 +355,8 @@ if (string.IsNullOrWhiteSpace(renderUrl))
     app.UseHttpsRedirection();
 }
 
-app.MapControllers();
+//app.MapControllers();
+
+app.MapControllers().RequireAuthorization();
 
 app.Run();
