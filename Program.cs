@@ -138,7 +138,22 @@ builder.Services.AddSingleton<ProblemDetailsFactory>();
 
 
 // OpenAPI / Scalar documentation
-builder.Services.AddOpenApi(options => { options.AddDocumentTransformer<BearerSecuritySchemeTransformer>(); });
+//builder.Services.AddOpenApi(options => { options.AddDocumentTransformer<BearerSecuritySchemeTransformer>(); });
+var renderUrl = builder.Configuration["RENDER_EXTERNAL_URL"];
+
+builder.Services.AddOpenApi(options =>
+{
+    options.AddDocumentTransformer<BearerSecuritySchemeTransformer>();
+
+    if (!string.IsNullOrWhiteSpace(renderUrl))
+    {
+        options.AddDocumentTransformer((document, _, _) =>
+        {
+            document.Servers = [new() { Url = renderUrl }];
+            return Task.CompletedTask;
+        });
+    }
+});w
 
 // Dependency Injection
 
